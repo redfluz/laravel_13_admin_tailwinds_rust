@@ -1,0 +1,32 @@
+# Rust
+/target
+Cargo.lock
+
+# Node
+/node_modules
+package-lock.json
+
+# Other dependency lock files are not committed
+composer.lock
+npm-shrinkwrap.json
+yarn.lock
+pnpm-lock.yaml
+bun.lock
+bun.lockb
+
+# Keep only the root README as project Markdown
+*.md
+!/README.md
+
+# Vite build output, dev server hot file, and SSR bundle
+/public/build
+/public/hot
+/.vite
+/bootstrap/ssr
+
+# Local environment
+.env
+/.cargo/config.local.toml
+
+# OS and editor
+.DS_Store

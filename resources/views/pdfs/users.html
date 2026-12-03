@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Users</title>
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                color: #16161d;
+                background: #ffffff;
+                font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+                font-size: 11px;
+                line-height: 1.5;
+            }
+
+            .page {
+                padding: 4mm 0 0;
+            }
+
+            header {
+                display: flex;
+                align-items: flex-end;
+                justify-content: space-between;
+                padding-bottom: 10px;
+                border-bottom: 2px solid #f53003;
+            }
+
+            h1 {
+                margin: 0;
+                font-size: 20px;
+                font-weight: 600;
+                letter-spacing: -0.2px;
+            }
+
+            .meta {
+                text-align: right;
+                color: #6b6b76;
+                font-size: 10px;
+            }
+
+            .meta strong {
+                display: block;
+                color: #16161d;
+                font-size: 12px;
+                font-weight: 600;
+            }
+
+            table {
+                width: 100%;
+                margin-top: 14px;
+                border-collapse: collapse;
+            }
+
+            thead th {
+                padding: 8px 10px;
+                border-bottom: 1px solid #d4d4da;
+                color: #6b6b76;
+                font-size: 9px;
+                font-weight: 600;
+                text-align: left;
+                text-transform: uppercase;
+                letter-spacing: 0.6px;
+            }
+
+            tbody td {
+                padding: 9px 10px;
+                border-bottom: 1px solid #ececf0;
+                vertical-align: top;
+            }
+
+            tbody tr:nth-child(even) td {
+                background: #fafafa;
+            }
+
+            .id {
+                width: 44px;
+                color: #9a9aa4;
+            }
+
+            .name {
+                font-weight: 600;
+            }
+
+            .email {
+                color: #3f3f4a;
+            }
+
+            .date {
+                width: 130px;
+                color: #6b6b76;
+                white-space: nowrap;
+            }
+
+            .empty {
+                padding: 26px 10px;
+                color: #6b6b76;
+                text-align: center;
+            }
+
+            footer {
+                margin-top: 18px;
+                padding-top: 8px;
+                border-top: 1px solid #ececf0;
+                color: #9a9aa4;
+                font-size: 9px;
+                display: flex;
+                justify-content: space-between;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="page">
+            <header>
+                <h1>Users</h1>
+                <div class="meta">
+                    <strong>{{ total }} {{ "record" if total == 1 else "records" }}</strong>
+                    Generated {{ generated_at }}
+                </div>
+            </header>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th class="id">#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th class="date">Created</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                        <tr>
+                            <td class="id">{{ user.id }}</td>
+                            <td class="name">{{ user.name }}</td>
+                            <td class="email">{{ user.email }}</td>
+                            <td class="date">{{ user.created_at }}</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td class="empty" colspan="4">No users yet.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <footer>
+                <span>Redflux CRUD</span>
+                <span>Sorted by name, A to Z</span>
+            </footer>
+        </div>
+    </body>
+</html>
