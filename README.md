@@ -12,11 +12,11 @@ Requirements: Rust (edition 2024), Node.js 22.18+ (or 24.11+/26+), and Google Ch
 ```sh
 cp .env.example .env
 npm install
-cargo run -- migrate:fresh --seed
-npm run dev
+laravel migrate:fresh --seed
+laravel dev
 ```
 
-`npm run dev` starts the Rust server, queue worker, and Vite. Open [http://localhost:8000](http://localhost:8000). Seeded accounts use `password`:
+`laravel dev` runs the Rust server, queue worker, and Vite. If the Laravel CLI is unavailable, use `cargo run -- migrate:fresh --seed` to reset and seed the configured database, then run `npm run dev` to start those development processes. The `migrate:fresh` command resets the database. Open [http://localhost:8000](http://localhost:8000). Seeded accounts use `password`:
 
 | Role | Email |
 | --- | --- |
