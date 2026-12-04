@@ -53,6 +53,10 @@ export default function Show({
         const echo = (window as any).Echo;
         if (!echo) return;
         const channel = echo.private(`chat.${auth.id}`);
+        channel.listen('.SessionRevoked', () => {
+            echo.disconnect();
+            window.location.assign('/login');
+        });
         channel.listen('.MessageSent', (e: { message: Message }) => {
             const m = e.message;
             if (
