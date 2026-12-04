@@ -16,6 +16,12 @@ pub struct UpdateEmail {
 pub struct UpdatePassword {
     #[validate(required, current_password)]
     pub current_password: Password,
-    #[validate(required, min_length = 8, confirmed)]
+    #[validate(
+        required,
+        min_length = 8,
+        confirmed,
+        different("current_password"),
+        messages(different = "The new password must be different from your current password.")
+    )]
     pub password: Password,
 }

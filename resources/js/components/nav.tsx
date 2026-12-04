@@ -11,10 +11,11 @@ import {
     ShieldCheck,
     SlidersHorizontal,
 } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 
 import { useAuthUser, useNav, useRoles, useUnreadMessageCount } from './auth';
+import { playNotificationSound, registerNotificationSoundUnlock } from '../lib/notification-sound';
 
-                                                                                                        
 const ICON_MAP: Record<string, LucideIcon> = {
     'layout-list': LayoutList,
     'shield-check': ShieldCheck,
@@ -38,6 +39,19 @@ export function Nav() {
     const unreadCount = useUnreadMessageCount();
     const { url } = usePage();
     usePoll(5000, { only: ['auth'] });
+
+    const previousUnreadCount = useRef(unreadCount);
+
+    useEffect(() => {
+        registerNotificationSoundUnlock();
+    }, []);
+
+    useEffect(() => {
+        if (unreadCount > previousUnreadCount.current) {
+            playNotificationSound();
+        }
+        previousUnreadCount.current = unreadCount;
+    }, [unreadCount]);
 
     return (
         <header className="bg-white border-b border-gray-200">

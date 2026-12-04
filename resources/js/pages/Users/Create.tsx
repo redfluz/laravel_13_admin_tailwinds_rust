@@ -1,6 +1,7 @@
 import { Head, useForm } from '@inertiajs/react';
 import { Link } from '@inertiajs/react';
-import { UserPlus, X } from 'lucide-react';
+import { Eye, EyeOff, UserPlus, X } from 'lucide-react';
+import { useState } from 'react';
 
 import { Nav } from '../../components/nav';
 
@@ -15,6 +16,7 @@ export default function Create({ roles }: Props) {
         password: '',
         role: '',
     });
+    const [showPassword, setShowPassword] = useState(false);
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -78,17 +80,31 @@ export default function Create({ roles }: Props) {
                             <label htmlFor="password" className="block text-sm font-medium text-gray-700">
                                 Password
                             </label>
-                            <input
-                                type="password"
-                                name="password"
-                                id="password"
-                                value={data.password}
-                                onChange={(e) => setData('password', e.target.value)}
-                                className={`mt-1 block w-full rounded-md border ${
-                                    errors.password ? 'border-red-500' : 'border-gray-300'
-                                } px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm`}
-                                autoComplete="new-password"
-                            />
+                            <div className="relative">
+                                <input
+                                    type={showPassword ? 'text' : 'password'}
+                                    name="password"
+                                    id="password"
+                                    value={data.password}
+                                    onChange={(e) => setData('password', e.target.value)}
+                                    className={`mt-1 block w-full rounded-md border pr-10 ${
+                                        errors.password ? 'border-red-500' : 'border-gray-300'
+                                    } px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm`}
+                                    autoComplete="new-password"
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword((visible) => !visible)}
+                                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none"
+                                >
+                                    {showPassword ? (
+                                        <EyeOff size={16} aria-hidden="true" />
+                                    ) : (
+                                        <Eye size={16} aria-hidden="true" />
+                                    )}
+                                </button>
+                            </div>
                             {errors.password && <p className="mt-1 text-sm text-red-600">{errors.password}</p>}
                         </div>
 
